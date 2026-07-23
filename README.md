@@ -250,6 +250,8 @@ See [test/e2e/README.md](./test/e2e/README.md) for detailed E2E test documentati
 
 For a full visual overview of the request flow, SIWE authentication sequence, and integration gateway, see **[docs/architecture.md](./docs/architecture.md)**.
 
+For query-key taxonomy and scoped invalidation rules, see **[docs/react-query-cache-strategy.md](./docs/react-query-cache-strategy.md)**.
+
 The diagram covers:
 
 - The `getApi()` mock ↔ live switch and both data paths
