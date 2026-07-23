@@ -347,15 +347,25 @@ export default function DashboardPage() {
               onRetry={() => refetchProfile()}
             />
           ) : profile && profile.badges.length > 0 ? (
-            <div className="flex flex-wrap gap-2">
-              {profile.badges.map((badge) => (
-                <Badge key={badge}>{badge}</Badge>
-              ))}
+            <div className="space-y-3">
+              <div
+                className="rounded-md border border-dashed border-border bg-muted/30 px-3 py-2 text-xs text-muted-foreground"
+                role="note"
+                title="Badges are coming soon"
+              >
+                Badges are coming soon. Current badge names are preview data while milestone
+                earning rules are finalized.
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {profile.badges.map((badge) => (
+                  <Badge key={badge}>{badge}</Badge>
+                ))}
+              </div>
             </div>
           ) : (
             <EmptyState
-              title="No badges yet"
-              message="Complete community milestones to earn badges."
+              title="Badges are coming soon"
+              message="Badge earning rules are being finalized. This preview area will show community milestones once badges are enabled."
             />
           )}
         </Section>
