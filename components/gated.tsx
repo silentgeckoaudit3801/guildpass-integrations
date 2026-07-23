@@ -16,6 +16,42 @@ import { Button, buttonVariants } from './ui/button'
 import { DisabledTooltip } from './ui/tooltip'
 import { LoadingState, ErrorState, DeniedState, safeErrorMessage } from './ui/api-states'
 
+function formatList(items: string[]): string {
+  if (items.length <= 1) return items[0] ?? ''
+  if (items.length === 2) return `${items[0]} or ${items[1]}`
+  return `${items.slice(0, -1).join(', ')}, or ${items.at(-1)}`
+}
+
+function formatTier(tier?: MembershipTier): string | undefined {
+  if (!tier) return undefined
+  return `${tier.charAt(0).toUpperCase()}${tier.slice(1)} tier`
+}
+
+function buildResourceDeniedCopy({
+  resourceTitle,
+  minTier,
+  roles,
+  fallbackReason,
+}: {
+  resourceTitle?: string
+  minTier?: MembershipTier
+  roles?: Role[]
+  fallbackReason: string
+}): string {
+  if (!resourceTitle) return fallbackReason
+
+  const requirements: string[] = []
+  const tier = formatTier(minTier)
+  if (tier) requirements.push(tier)
+  if (roles && roles.length > 0) requirements.push(`${formatList(roles)} role`)
+
+  if (requirements.length === 0) {
+    return `${resourceTitle} is not available for your current membership. ${fallbackReason}`
+  }
+
+  return `${resourceTitle} requires ${formatList(requirements)}. ${fallbackReason}`
+}
+
 export function Gated({
   children,
   minTier,
@@ -132,7 +168,17 @@ export function Gated({
   }
 
   if (!decision?.allowed) {
-    return <AccessDenied reason={decision?.reason ?? 'Your current membership does not grant access.'} />
+    const fallbackReason = decision?.reason ?? 'Your current membership does not grant access.'
+    return (
+      <AccessDenied
+        reason={buildResourceDeniedCopy({
+          resourceTitle: dynamicResource?.title,
+          minTier: effectiveMinTier,
+          roles: effectiveRoles,
+          fallbackReason,
+        })}
+      />
+    )
   }
 
   return <>{children}</>
